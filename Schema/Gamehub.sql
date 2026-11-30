@@ -121,7 +121,7 @@ CREATE TABLE game_event(
     community_id INT NOT NULL REFERENCES community(community_id) ON DELETE CASCADE,
     organizer_user_id INT NOT NULL REFERENCES user_account(user_id),
     event_name VARCHAR(150) NOT NULL,
-    description TEXT,
+    description TEXT, 
     start_date_time TIMESTAMP NOT NULL,
     end_date_time TIMESTAMP NOT NULL,
     max_participants INT CHECK (max_participants > 0),
