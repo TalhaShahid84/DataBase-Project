@@ -17,6 +17,7 @@ DROP TABLE IF EXISTS user_profile;
 DROP TABLE IF EXISTS user_account;
 
 
+
 CREATE TABLE user_account(
     user_id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -107,9 +108,9 @@ CREATE TABLE reaction(
     post_id INT REFERENCES post(post_id) ON DELETE CASCADE,
     comment_id INT REFERENCES comment(comment_id) ON DELETE CASCADE,
     reaction_type VARCHAR(20) NOT NULL
-        CHECK (reaction_type IN ('Like', 'Love', 'Funny', 'Wow', 'Sad')),
+        CHECK(reaction_type IN ('Like', 'Love', 'Funny', 'Wow', 'Sad')),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CHECK (
+    CHECK(
         (post_id IS NOT NULL AND comment_id IS NULL)
         OR
         (post_id IS NULL AND comment_id IS NOT NULL)
@@ -126,8 +127,8 @@ CREATE TABLE game_event(
     end_date_time TIMESTAMP NOT NULL,
     max_participants INT CHECK (max_participants > 0),
     event_status VARCHAR(20) NOT NULL DEFAULT 'Scheduled'
-        CHECK (event_status IN ('Scheduled', 'Ongoing', 'Completed', 'Cancelled')),
-    CHECK (end_date_time > start_date_time)
+        CHECK(event_status IN ('Scheduled', 'Ongoing', 'Completed', 'Cancelled')),
+    CHECK(end_date_time > start_date_time)
 );
 
 CREATE TABLE event_registration(
@@ -135,7 +136,7 @@ CREATE TABLE event_registration(
     user_id INT NOT NULL REFERENCES user_account(user_id) ON DELETE CASCADE,
     registered_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     registration_status VARCHAR(20) NOT NULL DEFAULT 'Registered'
-        CHECK (registration_status IN ('Registered', 'Cancelled', 'Attended')),
+        CHECK(registration_status IN ('Registered', 'Cancelled', 'Attended')),
     PRIMARY KEY(event_id, user_id)
 );
 
@@ -147,9 +148,9 @@ CREATE TABLE report(
     reason VARCHAR(100) NOT NULL,
     details TEXT,
     report_status VARCHAR(20) NOT NULL DEFAULT 'Pending'
-        CHECK (report_status IN ('Pending', 'UnderReview', 'Resolved', 'Rejected')),
+        CHECK(report_status IN ('Pending', 'UnderReview', 'Resolved', 'Rejected')),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CHECK (
+    CHECK(
         (post_id IS NOT NULL AND comment_id IS NULL)
         OR
         (post_id IS NULL AND comment_id IS NOT NULL)
@@ -169,7 +170,7 @@ CREATE TABLE user_game_preference(
     user_id INT NOT NULL REFERENCES user_account(user_id) ON DELETE CASCADE,
     game_id INT NOT NULL REFERENCES game(game_id) ON DELETE CASCADE,
     preference_type VARCHAR(30) NOT NULL DEFAULT 'Favorite'
-        CHECK (preference_type IN ('Favorite', 'Played', 'WantToPlay')),
+        CHECK(preference_type IN ('Favorite', 'Played', 'WantToPlay')),
     added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY(user_id, game_id)
 );
